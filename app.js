@@ -1,6 +1,5 @@
 'use strict';
-// Set this to the deployed Google Apps Script web app URL after authorizing the sheet.
-const endpoint = '';
+const endpoint = 'https://script.google.com/macros/s/AKfycbxN-gcwyEgrErWSmBfpzV1h_3muK4N-ki7mH3Z9xnmA2LN7eUJFRXJ8sIT23ls8oriy/exec';
 const modal = document.querySelector('dialog');
 const form = modal.querySelector('form');
 const heading = document.querySelector('#title');
@@ -34,13 +33,10 @@ email.addEventListener('invalid', () => email.setCustomValidity('Введите 
 form.addEventListener('submit', async e => {
   e.preventDefault();
   if (pending || form.elements.website.value) return;
-  if (!endpoint) {
-    statusLine.textContent = 'Форма пока не подключена. Адрес не сохранён. ';
-    const link = document.createElement('a');
-    link.href = 'mailto:hello@ironlung.com?subject=' + encodeURIComponent(source + ' — CogitoCode') +
-      '&body=' + encodeURIComponent('Свяжитесь со мной по адресу ' + email.value.trim());
-    link.textContent = 'Написать команде по почте';
-    statusLine.append(link);
+  const address = email.value.trim().toLowerCase();
+  if (!/^[a-z0-9_][a-z0-9._%+'-]{0,63}@[a-z0-9-]+(?:[.][a-z0-9-]+)+$/i.test(address)) {
+    email.setCustomValidity('Введите адрес почты, например name@example.com');
+    email.reportValidity();
     return;
   }
   pending = true;
@@ -48,10 +44,10 @@ form.addEventListener('submit', async e => {
   email.readOnly = true;
   statusLine.textContent = 'Отправляем…';
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 20000);
+  const timer = setTimeout(() => controller.abort(), 35000);
   try {
     const response = await fetch(endpoint, {
-      method: 'POST', body: new URLSearchParams({email:email.value.trim(),source}),
+      method: 'POST', body: new URLSearchParams({email:address,source}),
       credentials: 'omit', referrerPolicy:'no-referrer', signal: controller.signal
     });
     if (!response.ok || (await response.json()).ok !== true) throw new Error('Unconfirmed');

@@ -8,7 +8,7 @@
 <meta name="description" content="От первой строки JavaScript до собственной игры. В CogitoCode школьники создают игровые миры и учатся программировать с подсказками ИИ-капитана.">
 <link rel="icon" href="assets/icon.svg">
 <link rel="stylesheet" href="style.css">
-<script src="app.js" defer></script>
+<script src="app.js?v=20261221-sheets" defer></script>
 </head>
 <body id="top">
 <header class="blue">
@@ -94,8 +94,8 @@
 </footer>
 <dialog aria-labelledby="title" aria-describedby="message">
 <button type="button" aria-label="Закрыть" class="close">×</button>
-<h2 id="title">Заявка на демо</h2><p id="message">Мы в скором времени свяжемся с вами</p>
-<form><label for="email">Электронная почта</label>
+<h2 id="title" aria-live="polite">Заявка на демо</h2><p id="message">Мы в скором времени свяжемся с вами</p>
+<form method="post"><label for="email">Электронная почта</label>
 <input name="email" id="email" type="email" autocomplete="email" placeholder="name@example.com" maxlength="254" pattern=".+@.+[.].+" required autofocus>
 <label class="trap" aria-hidden="true">Сайт<input name="website" tabindex="-1" autocomplete="off"></label>
 <button class="cta" type="submit">Отправить</button>
