@@ -28,7 +28,7 @@ nav{gap:calc(13 * var(--u))}
 .hero{min-height:calc(321 * var(--u));padding:calc(36 * var(--u)) calc(26 * var(--u)) calc(28 * var(--u)) calc(36 * var(--u));justify-content:space-between}
 .intro{width:47%;padding-top:calc(8 * var(--u))}
 .intro p{font-weight:400;font-size:calc(11.6 * var(--u));line-height:1.4;letter-spacing:-.025em;margin:.4em 0 1.3em}
-.cover{width:50%}
+.cover{width:50%;aspect-ratio:288/258;object-fit:cover}
 h2{text-wrap:balance;font-size:calc(22.3 * var(--u));line-height:1.08;letter-spacing:-.043em;font-weight:800}
 h3,dt{font-size:1.16rem;line-height:1.25;font-weight:800;letter-spacing:-.025em}
 .duo{position:relative;justify-content:space-between;padding-block:calc(24 * var(--u))}
