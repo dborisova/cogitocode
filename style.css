@@ -1,10 +1,6 @@
-@font-face{font-family:manrope;src:url(assets/manrope-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap}
-@font-face{font-family:manrope;src:url(assets/manrope-cyrillic-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:roboto-mono;src:url(assets/roboto-mono-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap}
-@font-face{font-family:roboto-mono;src:url(assets/roboto-mono-cyrillic-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:golos-text;src:url(assets/golos-text-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap}
-@font-face{font-family:golos-text;src:url(assets/golos-text-cyrillic-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-:root{--blue:#316efa;--green:#b0db43;--ink:#0c0c12;--u:min(.15625vw,2.5px);font-family:manrope,Arial,sans-serif;color:var(--ink);font-size:clamp(16px,1.11vw,18px);line-height:1.43;scroll-behavior:smooth}
+@font-face{font-family:"DejaVu Sans";src:url(assets/DejaVuSans.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"DejaVu Sans";src:url(assets/DejaVuSans-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--blue:#316efa;--green:#b0db43;--ink:#0c0c12;--u:min(.15625vw,2.5px);font-family:"DejaVu Sans",Arial,sans-serif;color:var(--ink);font-size:clamp(16px,1.11vw,18px);line-height:1.43;scroll-behavior:smooth}
 *{box-sizing:border-box}
 body,h1,h2,h3,p,ol,ul,dl,dd{margin:0}
 img,svg{display:block;max-width:100%;height:auto}
@@ -20,7 +16,7 @@ button{cursor:pointer}
 .brand{width:calc(52 * var(--u));filter:brightness(0) invert(1)}
 .brand img,h1 img{width:100%}
 nav{gap:calc(13 * var(--u))}
-.cta{display:inline-flex;align-items:center;justify-content:center;gap:.75em;padding:.75em 1.45em;min-height:44px;min-width:calc(135 * var(--u));background:var(--blue);color:#fff;font:650 max(16px,calc(7.3 * var(--u)))/1.26 golos-text,Arial,sans-serif;transition:transform .18s,background .18s,color .18s}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:.75em;padding:.75em 1.45em;min-height:44px;min-width:calc(135 * var(--u));background:var(--blue);color:#fff;font-weight:650;font-size:max(16px,calc(7.3 * var(--u)));line-height:1.26;transition:transform .18s,background .18s,color .18s}
 .cta::after{content:"";width:1.38em;height:.8em;background:currentColor;clip-path:polygon(0 43%,88% 43%,65% 6%,74% 0,100% 50%,74% 100%,65% 94%,88% 57%,0 57%);transition:transform .2s}
 .blue .cta,.business .cta{background:var(--green);color:var(--ink)}
 .bar .cta{margin-left:auto;min-width:calc(94 * var(--u));font-size:max(13px,calc(5.4 * var(--u)));min-height:33px}
@@ -31,9 +27,9 @@ nav{gap:calc(13 * var(--u))}
 .blue .cta:focus-visible,.business .cta:focus-visible{outline-color:white}
 .hero{min-height:calc(321 * var(--u));padding:calc(36 * var(--u)) calc(26 * var(--u)) calc(28 * var(--u)) calc(36 * var(--u));justify-content:space-between}
 .intro{width:47%;padding-top:calc(8 * var(--u))}
-.intro p{font:400 calc(11.6 * var(--u))/1.4 roboto-mono,monospace;letter-spacing:-.025em;margin:.4em 0 1.3em}
+.intro p{font-weight:400;font-size:calc(11.6 * var(--u));line-height:1.4;letter-spacing:-.025em;margin:.4em 0 1.3em}
 .cover{width:50%}
-h2{font-size:calc(22.3 * var(--u));line-height:1.08;letter-spacing:-.043em;font-weight:800}
+h2{text-wrap:balance;font-size:calc(22.3 * var(--u));line-height:1.08;letter-spacing:-.043em;font-weight:800}
 h3,dt{font-size:1.16rem;line-height:1.25;font-weight:800;letter-spacing:-.025em}
 .duo{position:relative;justify-content:space-between;padding-block:calc(24 * var(--u))}
 .copy{width:45%;position:relative;z-index:1}
@@ -43,8 +39,8 @@ h3,dt{font-size:1.16rem;line-height:1.25;font-weight:800;letter-spacing:-.025em}
 .copy .cta{margin-top:calc(21 * var(--u))}
 .product{min-height:calc(285 * var(--u));padding-block:calc(14 * var(--u));padding-right:calc(24 * var(--u))}
 .product .copy{width:40%}
-.product h2{font:700 calc(23.8 * var(--u))/1.02 golos-text,sans-serif;letter-spacing:-.016em}
-.product p{font:400 max(.86rem,calc(6.35 * var(--u)))/1.57 roboto-mono,monospace;letter-spacing:-.04em}
+.product h2{font-weight:700;font-size:calc(21.4 * var(--u));line-height:1.08;letter-spacing:-.04em}
+.product p{font-weight:400;font-size:max(.86rem,calc(6.35 * var(--u)));line-height:1.57;letter-spacing:-.04em}
 .squares{display:block;background:var(--green);width:calc(13 * var(--u));aspect-ratio:1;box-shadow:1.0em -1.0em var(--green);font-size:calc(13 * var(--u));margin:1em 0 1.1em}
 .computer{width:59%;margin-left:-3%}
 .features{min-height:calc(269 * var(--u));padding:calc(12 * var(--u)) calc(35 * var(--u)) calc(14 * var(--u)) calc(28 * var(--u))}
@@ -62,6 +58,7 @@ h3,dt{font-size:1.16rem;line-height:1.25;font-weight:800;letter-spacing:-.025em}
 .steps li p{margin-top:.62em;font-size:.94rem;letter-spacing:-.02em}
 .parents{padding-right:calc(35 * var(--u));min-height:calc(285 * var(--u))}
 .parents .copy{width:41%}
+.parents h2{font-size:calc(21.3 * var(--u))}
 .family{width:53%}
 .parents .cta{margin-top:calc(27 * var(--u))}
 .team{padding-block:calc(21 * var(--u)) calc(36 * var(--u))}
@@ -86,7 +83,7 @@ h3,dt{font-size:1.16rem;line-height:1.25;font-weight:800;letter-spacing:-.025em}
 .business .cta:after{display:none}
 .faq{padding-block:calc(35 * var(--u))}
 .faq h2{text-align:center}
-.faq dl{max-width:calc(282 * var(--u));margin:calc(13 * var(--u)) auto 0;font-family:golos-text,Arial,sans-serif}
+.faq dl{max-width:calc(282 * var(--u));margin:calc(13 * var(--u)) auto 0}
 .faq dt{margin-top:1.2em;letter-spacing:0;font-weight:700}
 .faq dd{margin-top:.4em;font-size:.93rem}
 .ending{padding-block:calc(58 * var(--u)) calc(80 * var(--u))}
@@ -131,7 +128,7 @@ form button{margin-top:.7em}
  .cover{width:89%}.family,.computer{width:108%;max-width:min(460px,96vw)}
  .cta{min-width:min(100%,245px);min-height:48px}
  .copy .cta{margin:25px auto 0;display:flex}
- .copy h2,.product h2,h2{font-size:clamp(29px,6vw,40px)}
+ .copy h2,.product h2,.parents h2,h2{font-size:min(8vw,clamp(29px,6vw,40px))}
  .copy p,.copy ul,.steps li p,.faq dd{font-size:1rem}
  .product p{font-size:.94rem}.squares{display:none}
  .features .copy{text-align:center}.features ul{text-align:left}
