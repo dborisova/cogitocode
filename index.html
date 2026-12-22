@@ -9,11 +9,11 @@
 <link rel="icon" href="assets/icon.svg">
 <link rel="preload" href="assets/DejaVuSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/DejaVuSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=hero-scout-1">
-<script src="app.js?v=20261221-sheets" defer></script>
+<link rel="stylesheet" href="style.css?v=20261222-consent">
+<script src="app.js?v=20261222-metrika" defer></script>
 </head>
 <body id="top">
-<header class="blue">
+<header class="blue" id="header">
 <div class="bar">
 <a href="#top" class="brand"><img src="assets/logo.svg" alt="CogitoCode" width="271" height="51"></a>
 <nav aria-label="Основное меню">
@@ -23,7 +23,7 @@
 </div>
 </header>
 <main>
-<section class="wrap hero" aria-label="CogitoCode">
+<section id="hero" class="wrap hero" aria-label="CogitoCode">
 <div class="intro">
 <h1><img src="assets/logo_black.svg?v=fa1bf1a10c" width="973" height="184" alt="CogitoCode"></h1>
 <p>Твой путь к игровой разработке</p>
@@ -80,20 +80,24 @@
 <dl><dt>Нужен ли опыт программирования?</dt><dd>Начать можно с готовой сцены. ИИ-капитан покажет, какую строку заменить и как проверить результат.</dd>
 <dt>Кто такой капитан?</dt><dd>Это персонаж-помощник. Он знакомит с инструментом и предлагает задачи, помогает найти нужные команды в библиотеке и указывает на ошибки.</dd>
 <dt>Какой язык используется?</dt><dd>JavaScript</dd></dl></section>
-<section class="blue"><div class="wrap ending"><h2>У каждой большой игры<br>когда-то была первая строчка кода.</h2><p>Придумывай, экспериментируй, программируй и создавай<br>собственные игровые миры вместе с CogitoCode.</p><button class="cta" data-open>Заявка на демо</button></div></section>
+<section id="ending" class="blue"><div class="wrap ending"><h2>У каждой большой игры<br>когда-то была первая строчка кода.</h2><p>Придумывай, экспериментируй, программируй и создавай<br>собственные игровые миры вместе с CogitoCode.</p><button class="cta" data-open>Заявка на демо</button></div></section>
 </main>
 <footer id="contacts" class="blue"><div class="wrap">
 <div class="links"><div><a class="brand" href="#top"><img src="assets/logo.svg" alt="CogitoCode" width="271" height="51"></a><p>Интегрированная среда<br>разработки</p><a href="mailto:hello@ironlung.com"><strong>hello@ironlung.com</strong></a></div>
 <div><h3>Продукт</h3><a href="#product">О продукте</a><a href="#features">Функционал</a></div>
 <div><h3>Компания</h3><a href="#about">О проекте</a><a href="#about">Команда</a><a href="#business">Партнёрская программа</a><span>Блог — скоро</span></div></div>
-<div class="bottom"><span>© 2026 CogitoCode. Все права защищены.</span><a href="#faq">FAQ</a></div></div>
+<div class="bottom"><span>© 2026 CogitoCode. Все права защищены.</span><button id="privacy-settings" type="button" aria-controls="privacy" hidden>Настройки cookie</button><a href="#faq">FAQ</a></div></div>
 </footer>
-<dialog aria-labelledby="title" aria-describedby="message">
+<aside id="privacy" aria-label="Настройки cookie" hidden>
+<p>Яндекс Метрика использует cookie и Вебвизор для записи действий. Поля формы скрыты.</p>
+<div><button type="button" id="decline">Отклонить</button><button type="button" id="accept">Разрешить</button></div>
+</aside>
+<dialog class="ym-hide-content" aria-labelledby="title" aria-describedby="message">
 <button type="button" aria-label="Закрыть" class="close">×</button>
 <h2 id="title" aria-live="polite">Заявка на демо</h2><p id="message">Мы в скором времени свяжемся с вами</p>
 <form method="post"><label for="email">Электронная почта</label>
-<input name="email" id="email" type="email" autocomplete="email" placeholder="name@example.com" maxlength="254" pattern=".+@.+[.].+" required autofocus>
-<label class="trap" aria-hidden="true">Сайт<input name="website" tabindex="-1" autocomplete="off"></label>
+<input class="ym-disable-keys" name="email" id="email" type="email" autocomplete="email" placeholder="name@example.com" maxlength="254" pattern=".+@.+[.].+" required autofocus>
+<label class="trap" aria-hidden="true">Сайт<input class="ym-disable-keys" name="website" tabindex="-1" autocomplete="off"></label>
 <button class="cta" type="submit">Отправить</button>
 </form><p id="status" role="status"></p>
 </dialog>
